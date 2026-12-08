@@ -43,15 +43,15 @@ $feature_names = function ($post_id) {
             <a href="<?php echo esc_url(get_permalink($item)); ?>"><?php echo esc_html(get_the_title($item)); ?></a>
             <span class="compareTable__area"><?php echo esc_html(restful_japan_area_label($item->ID)); ?></span>
           </td>
-          <td><?php echo esc_html(restful_japan_meta('rj_price_from', $item->ID)); ?></td>
-          <td><?php echo in_array('private-bath', $slugs, true) ? 'Yes' : '—'; ?></td>
-          <td><?php echo in_array('tattoo-ok', $slugs, true) ? 'OK' : '—'; ?></td>
-          <td><?php echo esc_html(restful_japan_meta('rj_from_tokyo', $item->ID)); ?></td>
-          <td class="compareTable__quiet"><?php echo restful_japan_score_dots(restful_japan_meta('rj_quiet_score', $item->ID), 'vermilion'); ?></td>
+          <td data-label="From"><?php echo esc_html(restful_japan_meta('rj_price_from', $item->ID)); ?></td>
+          <td data-label="Private bath"><?php echo in_array('private-bath', $slugs, true) ? 'Yes' : '—'; ?></td>
+          <td data-label="Tattoo"><?php echo in_array('tattoo-ok', $slugs, true) ? 'OK' : '—'; ?></td>
+          <td data-label="From Tokyo"><?php echo esc_html(restful_japan_meta('rj_from_tokyo', $item->ID)); ?></td>
+          <td class="compareTable__quiet" data-label="Quiet"><?php echo restful_japan_score_dots(restful_japan_meta('rj_quiet_score', $item->ID), 'vermilion'); ?></td>
           <?php foreach (array('sleep', 'bath', 'food', 'ease', 'value') as $axis) : ?>
-            <td><?php echo restful_japan_score_dots(restful_japan_meta('rj_score_' . $axis, $item->ID), 'moss'); ?></td>
+            <td data-label="<?php echo esc_attr(ucfirst($axis)); ?>"><?php echo restful_japan_score_dots(restful_japan_meta('rj_score_' . $axis, $item->ID), 'moss'); ?></td>
           <?php endforeach; ?>
-          <td>
+          <td class="compareTable__book">
             <?php if (restful_japan_meta('rj_booking_url', $item->ID)) : ?>
               <a class="button button--primary button--small" href="<?php echo esc_url(restful_japan_meta('rj_booking_url', $item->ID)); ?>" rel="nofollow sponsored noopener" target="_blank">Check</a>
             <?php endif; ?>
