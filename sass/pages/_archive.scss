@@ -1,0 +1,151 @@
+@use "../abstracts" as *;
+
+// 一覧ページ共通
+.archive {
+  padding-top: calc($header-height-sp + 40px);
+  padding-bottom: 40px;
+
+  @include mq(lg) {
+    padding-top: calc($header-height-pc + 56px);
+  }
+}
+
+.archive__title {
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-narrow;
+
+  @include mq(sm) {
+    font-size: $font-size-xxxl;
+    font-weight: $font-weight-light;
+  }
+}
+
+.archive__lead {
+  max-width: 40em;
+  margin-top: 12px;
+  color: $color-text-muted;
+}
+
+.archive__count {
+  margin: 16px 0;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.archive__head {
+  margin-bottom: 24px;
+}
+
+// 詳細ページ共通
+.single {
+  padding-top: calc($header-height-sp + 32px);
+  padding-bottom: 96px;
+
+  @include mq(lg) {
+    padding-top: calc($header-height-pc + 48px);
+    padding-bottom: 40px;
+  }
+}
+
+.single__title {
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-narrow;
+
+  @include mq(sm) {
+    font-size: $font-size-xxxl;
+    font-weight: $font-weight-light;
+  }
+}
+
+.single__meta {
+  margin-top: 16px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.related {
+  margin-top: 56px;
+}
+
+// About
+.about {
+  padding-top: calc($header-height-sp + 40px);
+
+  @include mq(lg) {
+    padding-top: calc($header-height-pc + 56px);
+  }
+}
+
+.about__eyebrow {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.about__title {
+  margin-top: 12px;
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-narrow;
+
+  @include mq(sm) {
+    font-size: $font-size-xxxl;
+    font-weight: $font-weight-light;
+  }
+}
+
+.about__lead {
+  margin-top: 16px;
+  font-size: $font-size-md;
+  color: $color-text-muted;
+}
+
+.about__section {
+  margin-top: 56px;
+}
+
+// 404
+.notFound {
+  padding-top: calc($header-height-sp + 64px);
+  padding-bottom: 64px;
+  text-align: center;
+
+  @include mq(lg) {
+    padding-top: calc($header-height-pc + 80px);
+  }
+}
+
+.notFound__vertical {
+  font-family: $font-family-accent;
+  color: $color-primary;
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+  margin: 0 auto 24px;
+}
+
+.notFound__title {
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+}
+
+.notFound__lead {
+  margin-top: 12px;
+  color: $color-text-muted;
+}
+
+.notFound__links {
+  margin-top: 24px;
+}
+
+.notFound__links a {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}

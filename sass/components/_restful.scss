@@ -1,0 +1,945 @@
+@use "../abstracts" as *;
+
+// 共通部品（Restful Japan）
+
+// セクション見出し
+.sectionTitle {
+  margin-bottom: 32px;
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-narrow;
+  color: $color-text;
+
+  @include mq(sm) {
+    font-weight: $font-weight-light;
+  }
+}
+
+// 予約ボタン（朱）/ 副ボタン
+.button--primary {
+  min-height: 52px;
+  font-weight: $font-weight-semibold;
+  background-color: $color-accent;
+  border-color: $color-accent;
+
+  @include hover {
+    background-color: $color-accent-ink;
+  }
+}
+
+.button--small {
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: $font-size-xs;
+}
+
+.button--outline {
+  color: $color-primary;
+  background-color: transparent;
+  border-color: $color-primary;
+
+  @include hover {
+    color: $color-white;
+    background-color: $color-primary;
+  }
+}
+
+// ロゴマーク
+.logoMark {
+  width: 36px;
+  height: 36px;
+  color: $color-text;
+}
+
+.logoMark__sun {
+  color: $color-primary;
+}
+
+// 写真プレースホルダー
+.photoPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  padding: 16px;
+  text-align: center;
+  background-color: $color-bg-subtle;
+  border: 1px dashed $color-border;
+  border-radius: $radius-card;
+}
+
+.photoPlaceholder--hero {
+  min-height: 320px;
+  border: 0;
+  border-radius: 0;
+
+  @include mq(md) {
+    min-height: 520px;
+  }
+}
+
+.photoPlaceholder__note {
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.photoFrame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: $radius-card;
+}
+
+// スコアドット
+.scoreDots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.scoreDots__dot {
+  width: 9px;
+  height: 9px;
+  background-color: $color-border;
+  border-radius: 50%;
+}
+
+.scoreDots__dot.is-on {
+  background-color: $color-primary;
+}
+
+.scoreDots--vermilion .scoreDots__dot.is-on {
+  background-color: $color-accent;
+}
+
+.scoreDots__num {
+  margin-left: 6px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+}
+
+// タグ
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.tagList__item {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  background-color: $color-bg-subtle;
+  border-radius: $radius-pill;
+}
+
+.tagList__item--limitation {
+  color: $color-text;
+  background-color: transparent;
+  border: 1px dashed $color-text-muted;
+}
+
+.tagList__item--link {
+  text-decoration: none;
+}
+
+.tagList__note {
+  margin-top: 8px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+// 開示文・メタ
+.disclosure {
+  margin-top: 12px;
+  font-size: $font-size-meta;
+  line-height: $line-height-tight;
+  color: $color-text-muted;
+}
+
+.breadcrumb {
+  margin-bottom: 24px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.breadcrumb a {
+  color: $color-primary;
+}
+
+// AT A GLANCE
+.atGlance {
+  padding: 24px;
+  margin: 32px 0;
+  background-color: $color-bg-subtle;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-card;
+}
+
+.atGlance__eyebrow {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.atGlance__grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 16px;
+
+  @include mq(md) {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.atGlance__name {
+  font-family: $font-family-accent;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-regular;
+}
+
+.atGlance__nameJa {
+  display: block;
+  margin-top: 4px;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+}
+
+.atGlance__list {
+  margin-top: 16px;
+}
+
+.atGlance__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid $color-border-soft;
+}
+
+.atGlance__row dt {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.atGlance__checked {
+  display: block;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.atGlance__booking {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+// Quiet Score
+.quietScore__label {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-accent-ink;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.quietScore__seal {
+  display: inline-block;
+  padding: 1px 4px;
+  margin-left: 6px;
+  font-size: $font-size-meta;
+  color: $color-white;
+  background-color: $color-accent;
+  border-radius: 3px;
+}
+
+.quietScore__note {
+  margin-top: 8px;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.scoreList {
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.scoreList__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-top: 1px solid $color-border-soft;
+}
+
+.scoreList__label {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+// 目次
+.toc {
+  padding: 20px 24px;
+  margin: 32px 0;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-card;
+}
+
+.toc__label {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.toc__list {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.toc__link {
+  display: block;
+  padding: 6px 0;
+  color: $color-text;
+  text-decoration: none;
+  border-left: 2px solid $color-border-soft;
+  padding-left: 12px;
+}
+
+.toc__link.is-current {
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  border-left-color: $color-primary;
+}
+
+// Good to know
+.goodToKnow {
+  padding: 24px;
+  margin: 32px 0;
+  background-color: $color-bg-subtle;
+  border-radius: $radius-card;
+}
+
+.goodToKnow__title {
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+}
+
+.checkList {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+
+.checkList__item {
+  padding: 6px 0 6px 24px;
+  position: relative;
+}
+
+.checkList__item::before {
+  position: absolute;
+  left: 0;
+  color: $color-primary;
+  content: "✓";
+}
+
+// アクセス表
+.accessTable {
+  overflow-x: auto;
+  margin: 24px 0;
+}
+
+.accessTable table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.accessTable th,
+.accessTable td {
+  padding: 10px 12px;
+  font-size: $font-size-xs;
+  text-align: left;
+  border-bottom: 1px solid $color-border-soft;
+}
+
+.accessTable th {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+// 予約ボックス
+.bookBox {
+  padding: 28px;
+  margin: 40px 0;
+  text-align: center;
+  background-color: $color-bg-subtle;
+  border-radius: $radius-card;
+}
+
+.bookBox__title {
+  font-family: $font-family-accent;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-regular;
+}
+
+.bookBox__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+// FAQ
+.faq {
+  margin: 40px 0;
+}
+
+.faq__heading {
+  margin-bottom: 16px;
+  font-family: $font-family-accent;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-regular;
+}
+
+.faq__item {
+  border-top: 1px solid $color-border-soft;
+}
+
+.faq__question {
+  padding: 16px 0;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+}
+
+.faq__answer {
+  padding-bottom: 16px;
+  color: $color-text-muted;
+}
+
+// 著者ボックス
+.authorBox {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  margin: 40px 0;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-card;
+}
+
+.authorBox__avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background-color: $color-bg-subtle;
+  border-radius: 50%;
+}
+
+.authorBox__name {
+  font-weight: $font-weight-semibold;
+}
+
+.authorBox__note {
+  margin-top: 8px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+// カード
+.postGrid {
+  display: grid;
+  gap: 24px;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.postGrid--twoCol {
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.postCard__link,
+.ryokanCard__link {
+  display: block;
+  color: $color-text;
+  text-decoration: none;
+}
+
+.postCard__meta,
+.ryokanCard__area {
+  margin-top: 12px;
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.postCard__title,
+.ryokanCard__title {
+  margin-top: 6px;
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-tight;
+}
+
+.ryokanCard {
+  overflow: hidden;
+  background-color: $color-white;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-card;
+}
+
+.ryokanCard__body {
+  padding: 16px 20px 20px;
+}
+
+.ryokanCard__scores {
+  margin-top: 12px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.ryokanCard__price {
+  margin-top: 8px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+}
+
+// 絞り込みピル
+.filterPills {
+  display: flex;
+  gap: 8px;
+  padding: 0 0 8px;
+  margin: 0 0 16px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.filterPills__item {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+}
+
+.filterPills__item.is-active {
+  color: $color-white;
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+// 表示切替
+.viewToggle {
+  display: inline-flex;
+  margin-bottom: 20px;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+}
+
+.viewToggle__button {
+  padding: 8px 18px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $color-text;
+  background: transparent;
+  border: 0;
+  border-radius: $radius-pill;
+  cursor: pointer;
+}
+
+.viewToggle__button.is-active {
+  color: $color-white;
+  background-color: $color-primary;
+}
+
+// 比較表
+.compareTable {
+  overflow-x: auto;
+}
+
+.compareTable__table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+}
+
+.compareTable__table th,
+.compareTable__table td {
+  padding: 12px;
+  font-size: $font-size-xs;
+  text-align: left;
+  border-bottom: 1px solid $color-border-soft;
+}
+
+.compareTable__table th {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.compareTable__name a {
+  font-family: $font-family-accent;
+  font-size: $font-size-md;
+  color: $color-text;
+  text-decoration: none;
+}
+
+.compareTable__area {
+  display: block;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.compareTable__note {
+  margin-top: 12px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+@include mq-down(sm) {
+  .compareTable__table {
+    min-width: 0;
+  }
+
+  .compareTable__table thead {
+    display: none;
+  }
+
+  .compareTable__table tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid $color-border;
+  }
+
+  .compareTable__table td {
+    display: inline-block;
+    padding: 4px 8px 4px 0;
+    border: 0;
+  }
+}
+
+// タイムライン
+.timeline {
+  padding: 0;
+  margin: 32px 0;
+  list-style: none;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid $color-border-soft;
+}
+
+.timeline__time {
+  font-family: $font-family-accent;
+  font-size: $font-size-md;
+  color: $color-primary;
+}
+
+.timeline__title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.timeline__move {
+  margin-top: 4px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+// 4指標
+.tripStats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin: 24px 0;
+  overflow: hidden;
+  background-color: $color-border-soft;
+  border: 1px solid $color-border-soft;
+  border-radius: $radius-card;
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tripStats__item {
+  padding: 16px;
+  background-color: $color-bg-subtle;
+}
+
+.tripStats__item dt {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.tripStats__item dd {
+  margin-top: 4px;
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+}
+
+// ステップ
+.steps {
+  padding: 0;
+  margin: 32px 0;
+  list-style: none;
+}
+
+.steps__item {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid $color-border-soft;
+}
+
+.steps__num {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-family: $font-family-accent;
+  font-size: $font-size-md;
+  line-height: 36px;
+  color: $color-white;
+  text-align: center;
+  background-color: $color-primary;
+  border-radius: 50%;
+}
+
+.steps__title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+// 写真モザイク
+.photoMosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.photoMosaic__main {
+  grid-column: 1 / -1;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.photoMosaic__sub {
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+}
+
+.photoMosaic .photoPlaceholder {
+  height: 100%;
+}
+
+// モバイル固定CTA
+.stickyCta {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: z(sticky-cta);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  font-size: $font-size-meta;
+  background-color: $color-bg;
+  border-top: 1px solid $color-border;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.stickyCta__quiet {
+  color: $color-accent-ink;
+  font-weight: $font-weight-semibold;
+}
+
+// 検索
+.searchForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.searchForm .button {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.searchForm__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: $font-size-sm;
+  background-color: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+}
+
+.searchResults__item {
+  padding: 20px 0;
+  border-top: 1px solid $color-border-soft;
+}
+
+.searchResults__type {
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+}
+
+.searchResults__title {
+  margin-top: 6px;
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+}
+
+.searchResults__title a {
+  color: $color-text;
+  text-decoration: none;
+}
+
+// ガイド一覧
+.guideList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.guideList__link {
+  display: flex;
+  gap: 20px;
+  padding: 24px 0;
+  color: $color-text;
+  text-decoration: none;
+  border-top: 1px solid $color-border-soft;
+}
+
+.guideList__num {
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  color: $color-primary;
+}
+
+.guideList__title {
+  display: block;
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+}
+
+.guideList__meta {
+  display: block;
+  margin-top: 4px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}
+
+.guideList__excerpt {
+  display: block;
+  margin-top: 8px;
+  color: $color-text-muted;
+}
+
+.guideBanner,
+.makeTwoDays {
+  padding: 28px;
+  margin: 40px 0;
+  background-color: $color-bg-subtle;
+  border-radius: $radius-card;
+}
+
+.guideBanner__title,
+.makeTwoDays__title {
+  font-family: $font-family-accent;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-regular;
+}
+
+// エリアタイル
+.areaTiles {
+  display: grid;
+  gap: 16px;
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.areaTiles__tile {
+  display: block;
+  padding: 24px;
+  color: $color-text;
+  text-decoration: none;
+  background-color: $color-bg-subtle;
+  border-radius: $radius-card;
+}
+
+.areaTiles__name {
+  display: block;
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+}
+
+.areaTiles__count {
+  display: block;
+  margin-top: 4px;
+  font-size: $font-size-meta;
+  color: $color-text-muted;
+}

@@ -1,0 +1,39 @@
+@use "../abstracts" as *;
+
+// 管理画面の本文（the_content）用
+.entryContent {
+  max-width: $content-width;
+  font-size: $font-size-md;
+  line-height: $line-height-base;
+
+  > * + * {
+    margin-top: 1.5em;
+  }
+
+  h2 {
+    margin-top: 2.2em;
+    font-family: $font-family-accent;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-regular;
+  }
+
+  h3 {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+  }
+
+  a {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+
+  ul {
+    padding-left: 1.5em;
+    list-style: disc;
+  }
+
+  ol {
+    padding-left: 1.5em;
+    list-style: decimal;
+  }
+}

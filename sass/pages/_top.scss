@@ -1,0 +1,132 @@
+@use "../abstracts" as *;
+
+// front-page.php
+.topHero {
+  position: relative;
+  padding-top: $header-height-sp;
+
+  @include mq(lg) {
+    padding-top: $header-height-pc;
+  }
+}
+
+.topHero__photo {
+  height: 46vh;
+  min-height: 320px;
+
+  @include mq(md) {
+    height: 68vh;
+  }
+}
+
+.topHero__photo .photoPlaceholder {
+  height: 100%;
+}
+
+.topHero__inner {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.topHero__title {
+  max-width: 14em;
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-narrow;
+
+  @include mq(sm) {
+    font-size: $font-size-hero;
+    font-weight: $font-weight-light;
+  }
+}
+
+.topHero__lead {
+  max-width: 34em;
+  margin: 16px 0 24px;
+  font-size: $font-size-md;
+  color: $color-text-muted;
+}
+
+.topHero__vertical {
+  display: none;
+  font-family: $font-family-accent;
+  font-size: $font-size-lg;
+  color: $color-primary;
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.topWays__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.topWays__card .photoPlaceholder {
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+}
+
+.topWays__num {
+  margin-top: 16px;
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+  letter-spacing: $letter-spacing-eyebrow;
+}
+
+.topWays__heading {
+  margin-top: 6px;
+  font-family: $font-family-accent;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-regular;
+}
+
+.topWays__text {
+  margin-top: 8px;
+  color: $color-text-muted;
+}
+
+.topWays__link {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+.topPhilosophy {
+  text-align: center;
+}
+
+.topPhilosophy__text {
+  max-width: 22em;
+  margin: 0 auto;
+  font-family: $font-family-accent;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-tight;
+
+  @include mq(sm) {
+    font-weight: $font-weight-light;
+  }
+}
+
+.topPhilosophy__link {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}

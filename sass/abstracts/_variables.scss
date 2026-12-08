@@ -1,0 +1,86 @@
+// =====================================================================
+// デザイントークン（Restful Japan）
+// - 色は「用途名」で定義する
+// - 朱（accent）は予約ボタンと Quiet Score のみ。和紙上の朱文字は accent-ink
+// - メタ・開示文は 13px 以上（$font-size-meta）
+// =====================================================================
+
+// Colors
+$color-text: #232323;
+$color-text-muted: #56524b;
+$color-bg: #faf7f0;
+$color-bg-subtle: #f1ece1;
+$color-border: #d4cbba;
+$color-border-soft: #e2dbcd;
+$color-primary: #4a5d43;
+$color-primary-hover: #3d4e38;
+$color-accent: #c73e2c;
+$color-accent-ink: #9e3222;
+$color-error: #9e3222;
+$color-white: #fff;
+
+// Typography
+$font-family-base: "Source Sans 3", "Noto Sans JP", sans-serif;
+$font-family-accent: "Fraunces", "Noto Serif JP", serif;
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Font sizes（rem。コメントは 16px 換算）
+$font-size-meta: 0.8125rem; // 13px（メタ・開示文の最小）
+$font-size-xs: 0.875rem; // 14px
+$font-size-sm: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px（記事本文）
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-xxl: 2rem; // 32px
+$font-size-xxxl: 2.5rem; // 40px
+$font-size-hero: 3rem; // 48px
+
+// Line heights
+$line-height-narrow: 1.15;
+$line-height-tight: 1.5;
+$line-height-base: 1.7;
+$line-height-relaxed: 1.9;
+
+// Letter spacing
+$letter-spacing-tight: -0.01em;
+$letter-spacing-base: 0.01em;
+$letter-spacing-eyebrow: 0.14em;
+
+// Layout
+$container-width: 1200px;
+$content-width: 680px;
+$gutter-sp: 20px;
+$gutter-pc: 40px;
+$header-height-sp: 60px;
+$header-height-pc: 76px;
+
+// Motion
+$duration-base: 0.3s;
+$easing-base: ease;
+
+// Radius
+$radius-card: 12px;
+$radius-pill: 999px;
+
+// z-index（ここ以外で z-index に数値を直書きしない）
+$z-index: (
+  "page-top": 50,
+  "sticky-cta": 60,
+  "header": 100,
+  "nav": 110,
+  "toggle": 120,
+);
+
+// Breakpoints（mq() は min-width。SP ファーストで書く）
+$breakpoints: (
+  "xs": 530px,
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1180px,
+  "xxl": 1280px,
+);
